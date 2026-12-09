@@ -1,0 +1,22 @@
+{
+  "name": "pico-space-app",
+  "version": "1.0.0",
+  "description": "PicoSpace Gallery — a minimal WebXR spatial gallery for the PICO Space Program (Build with AI)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/gallery.test.mjs",
+    "verify": "node scripts/verify.mjs"
+  },
+  "keywords": ["webxr", "pico", "three.js", "spatial", "gallery"],
+  "author": "Ung Quan Hy (ducvuathuduc)",
+  "license": "MIT",
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "vite": "^7.2.2"
+  }
+}
