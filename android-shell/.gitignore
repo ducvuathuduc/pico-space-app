@@ -1,0 +1,7 @@
+# Build intermediates and signing key — never commit these.
+*.apk
+compiled_res.zip
+classes/
+dex/
+gen/
+debug.keystore

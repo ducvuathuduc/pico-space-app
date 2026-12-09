@@ -1,4 +1,10 @@
 node_modules/
 dist/
+dist-apk/
 .DS_Store
 *.log
+*.keystore
+android-shell/*.keystore
+android-shell/bin/
+android-shell/gen/
+android-shell/obj/

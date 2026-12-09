@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PicoSpace Gallery — WebXR spatial gallery</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1020; color: #e2e8f0; font-family: system-ui, sans-serif; }
+      #app { position: fixed; inset: 0; }
+      #hud { position: fixed; top: 12px; left: 12px; max-width: 340px; background: rgba(2, 6, 23, 0.75); padding: 12px 14px; border-radius: 12px; z-index: 10; }
+      #hud h1 { font-size: 16px; margin: 0 0 6px; }
+      #hud p { font-size: 13px; line-height: 1.5; margin: 4px 0; color: #cbd5e1; }
+      #info-title { font-weight: 700; color: #fff; }
+    </style>
+    <script type="module" crossorigin src="./assets/index-nWgzXMia.js"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="hud">
+      <h1>PicoSpace Gallery</h1>
+      <p>A minimal WebXR spatial gallery: six 3D objects on pedestals in a circular room. Built for the PICO Space Program (Build with AI).</p>
+      <p id="xr-status">Checking WebXR…</p>
+      <p><span id="info-title">No object selected</span><br /><span id="info-text">In VR: point and pull the trigger. On desktop: click an object, drag to look, WASD to move.</span></p>
+    </div>
+  </body>
+</html>
