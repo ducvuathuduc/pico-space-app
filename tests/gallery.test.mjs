@@ -21,3 +21,19 @@ test('every exhibit has a title, description, allowed geometry and a hex colour'
     assert.match(e.color, /^#[0-9a-f]{6}$/i, e.id);
   }
 });
+
+import { QUALITY, pixelRatioFor } from '../src/quality.js';
+
+test('pixel ratio is capped for sharpness without fill-rate waste', () => {
+  assert.equal(pixelRatioFor(1), 1);
+  assert.equal(pixelRatioFor(1.5), 1.5);
+  assert.equal(pixelRatioFor(3), QUALITY.maxPixelRatio);
+  assert.equal(pixelRatioFor(0), 1);
+  assert.equal(pixelRatioFor(Number.NaN), 1);
+});
+
+test('quality settings stay in sane ranges', () => {
+  assert.ok(QUALITY.xrFramebufferScale >= 1 && QUALITY.xrFramebufferScale <= 1.5);
+  assert.ok(QUALITY.xrFoveation >= 0 && QUALITY.xrFoveation <= 1);
+  assert.ok(QUALITY.bloom.threshold > 0.5);
+});
