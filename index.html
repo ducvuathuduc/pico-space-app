@@ -7,19 +7,26 @@
     <style>
       html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1020; color: #e2e8f0; font-family: system-ui, sans-serif; }
       #app { position: fixed; inset: 0; }
-      #hud { position: fixed; top: 12px; left: 12px; max-width: 340px; background: rgba(2, 6, 23, 0.75); padding: 12px 14px; border-radius: 12px; z-index: 10; }
+      #hud { position: fixed; top: 12px; left: 12px; max-width: 350px; background: rgba(2, 6, 23, 0.72); backdrop-filter: blur(10px); border: 1px solid rgba(125,211,252,0.25); padding: 14px 16px; border-radius: 14px; z-index: 10; }
       #hud h1 { font-size: 16px; margin: 0 0 6px; }
       #hud p { font-size: 13px; line-height: 1.5; margin: 4px 0; color: #cbd5e1; }
       #info-title { font-weight: 700; color: #fff; }
+      #quality-status { color: #7dd3fc; font-size: 12px; }
+      #exhibit-search { width: 100%; box-sizing: border-box; margin-top: 8px; padding: 7px 10px; border-radius: 8px; border: 1px solid rgba(125,211,252,0.35); background: rgba(15,23,42,0.85); color: #e2e8f0; font-size: 13px; }
+      #search-status { color: #94a3b8; font-size: 12px; min-height: 14px; }
+      #app canvas { display: block; cursor: grab; }
     </style>
   </head>
   <body>
     <div id="app"></div>
     <div id="hud">
       <h1>PicoSpace Gallery</h1>
-      <p>A minimal WebXR spatial gallery: six 3D objects on pedestals in a circular room. Built for the PICO Space Program (Build with AI).</p>
+      <p>A WebXR spatial gallery: six composite sculptures on pedestals in a circular room, controller-ray selection, snap-turn comfort locomotion, spatial info panel. WebXR prototype for the PICO Space Program — native PICO SDK / Unity port path in docs/ARCHITECTURE.md.</p>
       <p id="xr-status">Checking WebXR…</p>
-      <p><span id="info-title">No object selected</span><br /><span id="info-text">In VR: point and pull the trigger. On desktop: click an object, drag to look, WASD to move.</span></p>
+      <p><span id="info-title">No exhibit selected</span><br /><span id="info-text">In VR: point and pull the trigger, thumbstick to snap-turn. On desktop: click an exhibit, drag to look, WASD to move, Q/E snap-turn, Tab cycles.</span></p>
+    <p id="quality-status"></p>
+      <input id="exhibit-search" type="search" placeholder="Search exhibits (e.g. torus, crystal)…" aria-label="Search exhibits" />
+      <p id="search-status"></p>
     </div>
     <script type="module" src="/src/main.js"></script>
   </body>
