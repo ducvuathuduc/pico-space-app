@@ -1,33 +1,108 @@
 // Post-build static verification (no browser / no headset needed).
-// Checks the built output and the source for the WebXR features this app
-// actually claims. Exits non-zero on any failure.
+// Checks: module structure, the WebXR features this app actually claims
+// (wherever they now live), catalogue validity + JSON sync, perf budget,
+// Unity scaffold honesty labels, and the built output. Exits non-zero on
+// any failure. It does NOT claim in-headset or Unity verification.
 import { readFileSync, existsSync } from 'node:fs';
+import { CATALOGUE } from '../src/core/catalogueData.js';
+import { validateCatalogue, catalogueToJSON } from '../src/core/catalogue.js';
+import { estimateScene, PERF_BUDGET } from '../src/core/perfBudget.js';
 
 const fail = (msg) => {
   console.error(`VERIFY FAIL: ${msg}`);
   process.exit(1);
 };
+const read = (rel) => {
+  const url = new URL(rel, import.meta.url);
+  if (!existsSync(url)) fail(`missing file: ${rel}`);
+  return readFileSync(url, 'utf8');
+};
 
-const main = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
-const required = [
-  'navigator.xr',
-  'immersive-vr',
-  'renderer.xr.enabled',
-  'local-floor',
-  'VRButton',
-  'getController',
-  'selectstart',
-  'setAnimationLoop',
+// 1. Module structure (monolith split).
+const modules = [
+  '../src/main.js',
+  '../src/quality.js',
+  '../src/core/catalogueData.js',
+  '../src/core/catalogue.js',
+  '../src/core/stateMachine.js',
+  '../src/core/search.js',
+  '../src/core/layout.js',
+  '../src/core/perfBudget.js',
+  '../src/core/interaction.js',
+  '../src/scene/environment.js',
+  '../src/scene/exhibits.js',
+  '../src/scene/lighting.js',
+  '../src/scene/textures.js',
+  '../src/ui/hud.js',
+  '../src/ui/infoPanel.js',
+  '../docs/ARCHITECTURE.md',
+  '../catalogue/exhibits.json',
+  '../unity/README.md',
 ];
-for (const s of required) {
-  if (!main.includes(s)) fail(`src/main.js is missing WebXR feature: ${s}`);
+const sources = Object.fromEntries(modules.map((m) => [m, read(m)]));
+
+// 2. WebXR features, checked across the modules that own them.
+const allSrc = Object.values(sources).join('\n');
+for (const s of [
+  'navigator.xr', 'immersive-vr', 'renderer.xr.enabled', 'local-floor',
+  'VRButton', 'getController', 'selectstart', 'squeezestart',
+  'setAnimationLoop', 'snapTurn', 'createQualityGovernor',
+  'createSelectionMachine', 'createInfoPanel', 'searchExhibits',
+]) {
+  if (!allSrc.includes(s)) fail(`source is missing claimed feature: ${s}`);
+}
+// No fake PICO SDK import anywhere in the web source.
+if (/PicoSDK|PXR_|@picoxr|com\.pico\.spatial/.test(allSrc.replace(/spatialSdk/g, ''))) {
+  // catalogue mapping names are data, not imports; anything beyond that fails.
+  const webSrc = modules.filter((m) => m.endsWith('.js')).map((m) => sources[m]).join('\n');
+  if (/from\s+['"][^'"]*pico/i.test(webSrc) || /import[^;]*PXR_/.test(webSrc)) {
+    fail('web source appears to import a PICO SDK — that claim would be fake on this host');
+  }
 }
 
-if (!existsSync(new URL('../dist/index.html', import.meta.url))) {
-  fail('dist/index.html does not exist — run `npm run build` first');
+// 3. Catalogue validity + generated JSON sync (web + Unity copies).
+const { ok, errors } = validateCatalogue(CATALOGUE);
+if (!ok) fail(`catalogue invalid: ${errors.join('; ')}`);
+const expectedJson = catalogueToJSON();
+if (sources['../catalogue/exhibits.json'] !== expectedJson) {
+  fail('catalogue/exhibits.json is stale — run `npm run export:catalogue`');
 }
-const dist = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
+if (read('../unity/Assets/PicoSpace/Resources/exhibits.json') !== expectedJson) {
+  fail('unity exhibits.json is stale — run `npm run export:catalogue`');
+}
+
+// 4. Perf budget gate.
+const est = estimateScene(CATALOGUE);
+if (!est.withinBudget) {
+  fail(`perf budget blown: ${est.drawCalls} draw calls (<=${PERF_BUDGET.maxDrawCalls}), ` +
+    `${est.triangles} tris (<=${PERF_BUDGET.maxTriangles})`);
+}
+
+// 5. Unity scaffold: scripts present + honesty label on the folder.
+for (const cs of [
+  'ExhibitCatalogue.cs', 'GalleryLayout.cs', 'GallerySelection.cs',
+  'ExhibitInteractable.cs', 'ExhibitSpawner.cs', 'InfoPanel.cs',
+  'AdaptiveQualityGovernor.cs', 'PlayerRig.cs',
+]) {
+  const src = read(`../unity/Assets/PicoSpace/Scripts/${cs}`);
+  if (!src.includes('NOT compiled')) fail(`unity script ${cs} lost its scaffold honesty label`);
+  if (/PXR_|using Pico/.test(src)) fail(`unity script ${cs} references PICO SDK types it cannot verify`);
+}
+if (!sources['../unity/README.md'].includes('SCAFFOLD ONLY')) {
+  fail('unity/README.md lost its SCAFFOLD ONLY status label');
+}
+if (!sources['../docs/ARCHITECTURE.md'].includes('mermaid')) {
+  fail('docs/ARCHITECTURE.md is missing the architecture diagram');
+}
+
+// 6. Built output.
+const dist = read('../dist/index.html');
 if (!dist.includes('PicoSpace Gallery')) fail('dist/index.html is missing the app title');
 if (!existsSync(new URL('../dist/assets', import.meta.url))) fail('dist/assets is missing');
 
-console.log('VERIFY OK: WebXR features present in src/main.js, dist/ built with assets.');
+console.log(
+  `VERIFY OK: ${modules.length} modules/docs present, WebXR features wired, ` +
+  `catalogue valid + JSON in sync, perf estimate ${est.drawCalls} draw calls / ` +
+  `${est.triangles} triangles (budget ${PERF_BUDGET.maxDrawCalls}/${PERF_BUDGET.maxTriangles}), ` +
+  `Unity scaffold labelled, dist/ built.`,
+);
