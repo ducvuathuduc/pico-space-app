@@ -1,93 +1,132 @@
 # PicoSpace Gallery
 
-A minimal, real WebXR spatial gallery built for the **PICO Space Program — Build with AI** (PICO Space Program Perk Platform / Devpost "Build with AI - PICO Space Program").
+A WebXR spatial gallery — six composite procedural sculptures on pedestals in
+a circular, colonnaded room — built for the **PICO Space Program (Build with
+AI)**. Point a controller ray (or the mouse) at a sculpture to hover it, pull
+the trigger (or click) to select it: it scales up with damped motion, its
+focus ring fades in, and a spatial info panel glides over to tell its story.
+Thumbstick / Q-E snap-turn (30°) provides comfort locomotion.
 
-Six procedural 3D objects stand on pedestals in a circular gallery room. In VR you point at an object and pull the trigger to select it; on desktop you click it, drag to look around, and move with WASD. The selected object is highlighted, enlarged, and its name/description are shown in the HUD.
+## PICO track status — read this first (no fake claims)
 
-## Why WebXR, not Unity / Android
+- **This repo is a WebXR prototype + Unity port scaffold. It is not a native
+  PICO build.** The PICO team rejected the web app for the SDK track: the
+  tracks are **PICO Spatial SDK (Kotlin)** or **Unity (PICO Unity
+  Integration SDK)**, and a browser app imports neither.
+- The native build is blocked on the Linux VM this was developed on: the
+  official Spatial SDK toolchain supports **macOS/Windows only**
+  (`primer-cli`: "Unsupported operating system: linux"). Full evidence,
+  SDK versions verified from official docs, and the remedy steps are in
+  [`PICO-SDK-RESEARCH.md`](PICO-SDK-RESEARCH.md). No fake `PicoSDK` import
+  was added to pass screening.
+- What this repo does provide for the native tracks:
+  - a **shared exhibit catalogue** (`catalogue/exhibits.json`, schema v1)
+    that maps 1:1 to Unity prefabs and to Spatial SDK ECS entities;
+  - a **`unity/` port scaffold** — C# mirrors of the catalogue loader,
+    layout math, selection state machine, quality governor, spawner, info
+    panel and snap-turn rig. **Labelled scaffold: not compiled in Unity,
+    not run on a headset/emulator, no PICO SDK referenced.** See
+    [`unity/README.md`](unity/README.md) for the steps to make it a real
+    build on a Windows/macOS host.
+- The WebXR build itself runs on PICO headsets through the PICO Browser
+  (HTTPS + ENTER VR) and on any desktop browser. It has **not** been
+  verified on a physical PICO headset in this environment.
 
-- **Research note (honest):** the live web search for the official PICO SDK docs failed in this session — `browser.search` returned HTTP 429 (rate-limited) after 3 attempts, so no PICO SDK version number is claimed here as a verified fact. Do not treat any SDK version in this repo as verified.
-- The stack was therefore chosen to avoid depending on a versioned PICO SDK at all: **WebXR** is the PICO Browser's supported VR API, so this app runs on PICO headsets through the PICO Browser with no Unity editor, no Android SDK, and no headset needed to build or verify it on desktop.
-- A Unity port using the PICO Unity Integration SDK is a documented future step (see below), not something this repo pretends to contain.
+## Architecture
 
-## Stack
+Monolith split into a pure, unit-tested core and thin rendering/input
+shells. Full design, diagram, data flow and port mapping:
+[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
-- [Three.js](https://threejs.org/) **0.180.0** — scene, meshes, `VRButton`, controller input
-- [Vite](https://vite.dev/) **7.2.2** — dev server + production build
-- WebXR `immersive-vr`, reference space `local-floor`, controller `selectstart`
-- Node.js 24, plain ES modules. No headset, no paid service, no account needed.
+```
+src/main.js                  composition root, frame loop, governor wiring
+src/quality.js               adaptive quality governor (pure, tested)
+src/core/catalogueData.js    exhibit catalogue — single source of truth
+src/core/catalogue.js        schema validation + JSON export (pure, tested)
+src/core/stateMachine.js     selection state machine (pure, tested)
+src/core/layout.js           ring layout, snap turn, damping (pure, tested)
+src/core/perfBudget.js       segment counts, draw/triangle estimate (pure)
+src/core/interaction.js      controller rays + reticles, thumbstick, desktop
+src/scene/environment.js     reflective floor, colonnade, light strips, dust
+src/scene/exhibits.js        composite sculptures, damped selection visuals
+src/scene/lighting.js        PMREM IBL + three-point rig, one shadow light
+src/scene/textures.js        procedural canvas textures (no external assets)
+src/ui/hud.js                DOM HUD (desktop)
+src/ui/infoPanel.js          spatial 3D info panel (canvas texture)
+catalogue/exhibits.json      generated catalogue — do not hand-edit
+unity/                       Unity port scaffold (uncompiled, labelled)
+tests/                       node:test suite over the pure core
+```
 
-## Run it (desktop, no headset)
+Each exhibit is a multi-part build driven by its catalogue `composition`:
+core sculpture + glowing inner core + tilted halo + instanced satellite belt
++ instanced shard crown, on a three-part pedestal with per-exhibit accent
+ring, floor glow and focus ring. Materials are PBR (`MeshPhysicalMaterial`,
+clearcoat, per-exhibit roughness/metalness) lit by PMREM image-based
+lighting plus a three-point rig.
+
+## Performance budget
+
+Geometry-math estimate from `src/core/perfBudget.js` (same segment counts
+the builders use; pinned by a unit test — **not** a headset profiler
+measurement):
+
+| Metric | Estimate | Ceiling |
+| --- | ---: | ---: |
+| Draw calls | **82** | ≤ 110 |
+| Triangles | **53,072** | ≤ 90,000 |
+| Shadow casters | 24 (1 shadow light) | ≤ 30 |
+
+An adaptive quality governor watches real frame times (45-frame windows,
+hysteresis, spike clamping) and steps through ultra → high → balanced →
+performance tiers, trading pixel ratio, bloom, dust particles, shadow
+resolution, accent lights and XR framebuffer scale/foveation before frame
+rate. XR sessions start at `high`; desktop at `ultra`.
+
+## Run it
+
+Desktop (no headset):
 
 ```bash
 npm install
-npm run dev
+npm run dev        # drag to look, WASD move, click select, Q/E snap-turn, Tab cycle
 ```
 
-Open the printed local URL. Drag to look, WASD to move, click an object to select it.
+PICO headset (WebXR): `npm run build`, serve `dist/` over HTTPS, open it in
+the PICO Browser, tap **ENTER VR**.
 
-## Run it on a PICO headset
-
-1. Build and host the production output (any static host, HTTPS required for WebXR):
-   ```bash
-   npm run build
-   # serve dist/ over HTTPS, e.g. Vercel / Netlify / GitHub Pages
-   ```
-2. On the PICO headset, open the hosted URL in the **PICO Browser**.
-3. Tap **ENTER VR**, put the headset on, and pull the trigger while pointing at an object to select it.
-
-## Build & verify (what was actually run)
+## Verify (actually run in this environment)
 
 ```bash
-npm run build    # Vite production build -> dist/
-npm test         # node:test — gallery catalogue: 6 exhibits, unique ids, allowed geometries, hex colours
-npm run verify   # post-build static check: WebXR strings in src/main.js + dist/index.html + dist/assets exist
+npm test                 # 41 node:test tests: state machine, governor,
+                         # layout math, catalogue schema + JSON sync, perf budget
+npm run build            # Vite production build -> dist/
+npm run verify           # modules, WebXR wiring, catalogue sync, perf gate,
+                         # Unity scaffold labels, dist output
+npm run export:catalogue # regenerate catalogue JSON after data edits
 ```
 
-Verification run in this session (Linux VM, no headset):
+Latest run (Linux VM, Node 24, no headset): **tests 41/41 pass, build
+passes, verify passes** (82 draw calls / 53,072 triangles estimated).
+Not verified: in-headset rendering, Unity compilation, Spatial SDK build —
+each needs the hardware/supported host named above.
 
-- `npm run build` — **passed** (Vite build, output in `dist/`)
-- `npm test` — **passed** (3 tests)
-- `npm run verify` — **passed**
+## Stack
 
-Those are the only verification claims made here. The app has **not** been run on a physical PICO headset in this session — that step is still open (see below).
+- [Three.js](https://threejs.org/) 0.180.0 — scene, WebXR, post chain
+  (desktop bloom + SMAA; XR renders direct to the compositor)
+- [Vite](https://vite.dev/) 7.2.2 — dev server + production build
+- Node.js 24, plain ES modules, `node:test` — no test framework dependency
+- No external 3D assets: all geometry and textures are procedural. No
+  Tripo asset, prize, credit or user metric is claimed anywhere in this repo.
 
-## What is NOT in this app (honesty notes)
+## Next steps to a native PICO submission
 
-- The six objects are **procedurally generated** Three.js geometries. No Tripo-generated 3D asset is bundled and none is claimed.
-- No Claude Pro, AI credits, Mac Mini, or prize is claimed. The PICO program awards points/perks for a verified project; this repo is only the project itself, not a submission.
-- No fake users, metrics, or screenshots are included.
-
-## Project structure
-
-```
-index.html            entry page + HUD
-src/main.js           Three.js scene, WebXR session, controller + mouse input
-src/gallery.js        exhibit catalogue (pure data, unit-tested)
-tests/gallery.test.mjs
-scripts/verify.mjs    post-build static verification
-vite.config.js
-```
-
-## PICO Space Program submission — next steps (not done yet)
-
-1. Create the GitHub repo (do not push yet — see below):
-   ```bash
-   gh repo create ducvuathuduc/pico-space-app --public --description "PicoSpace Gallery — a minimal WebXR spatial gallery for the PICO Space Program (Build with AI)"
-   ```
-   Or create it on github.com as `ducvuathuduc/pico-space-app` (public).
-2. Push this local repo:
-   ```bash
-   cd ~/workspace/pico-space-app
-   git remote add origin https://github.com/ducvuathuduc/pico-space-app.git
-   git push -u origin main
-   ```
-3. In the PICO Perk Platform, add the repo as the verified project (commits after 18/11/2026 — this repo's commits qualify).
-4. Register/submit it on Devpost "Build with AI - PICO Space Program" before **03:00, 02/02/2027 (VN)**.
-5. On a PICO headset, open the hosted build, record a short walkthrough, and use it for the hacker-visual / project-post steps.
-
-## Future work (not done)
-
-- Replace one or more procedural objects with a real Tripo-generated GLB.
-- Port the same gallery to Unity with the PICO Unity Integration SDK for a native PICO build, once the SDK version is verified from the official docs.
-- Add hand tracking / teleport movement if the program's judges ask for it.
+1. On the Windows laptop: install the toolchain per
+   [`PICO-SDK-RESEARCH.md`](PICO-SDK-RESEARCH.md) (Spatial SDK via
+   `pico-cli`, stage template — or Unity + PICO Unity Integration SDK).
+2. Port from the shared catalogue: Kotlin ECS entities per the
+   `spatialSdk` mapping, or drop `unity/Assets/PicoSpace/` into a Unity
+   project, import the SDK, author the six prefabs.
+3. Build, verify on the PICO Emulator/headset, capture evidence, then
+   submit that build — not this web prototype — to the SDK track.
