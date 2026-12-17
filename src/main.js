@@ -24,6 +24,14 @@ import { validateCatalogue, exhibitById } from './core/catalogue.js';
 import { createSelectionMachine } from './core/stateMachine.js';
 import { searchExhibits } from './core/search.js';
 import { createInteraction } from './core/interaction.js';
+import { createTour } from './core/tour.js';
+import { parseFavourites } from './core/favourites.js';
+import { createHistory } from './core/history.js';
+import { createSessionStats } from './core/stats.js';
+import { relatedExhibits } from './core/recommend.js';
+import { parseDeepLink, formatDeepLink } from './core/deepLink.js';
+import { parseSettings, serializeSettings, validateSettings } from './core/settings.js';
+import { sortExhibits } from './core/sort.js';
 import { createLighting } from './scene/lighting.js';
 import { createEnvironment } from './scene/environment.js';
 import { createExhibits } from './scene/exhibits.js';
@@ -76,15 +84,29 @@ const environment = createEnvironment({
 });
 scene.add(environment.group);
 
-const exhibits = createExhibits(CATALOGUE, { maxAnisotropy });
+let settings = parseSettings(localStorage.getItem('picospace-settings'));
+const exhibits = createExhibits(CATALOGUE, { maxAnisotropy, reducedMotion: settings.reducedMotion });
 scene.add(exhibits.group);
 
 const infoPanel = createInfoPanel();
 scene.add(infoPanel.group);
 
 let onSearchQuery = () => {};
-const hud = createHud({ onSearch: (query) => onSearchQuery(query) });
+let sortKey = 'catalogue';
+const exhibitIds = CATALOGUE.exhibits.map((e) => e.id);
+const tour = createTour(exhibitIds);
+const favourites = parseFavourites(localStorage.getItem('picospace-favourites'), exhibitIds);
+const visited = createHistory(exhibitIds.length);
+const stats = createSessionStats();
+const hud = createHud({
+  onSearch: (query) => onSearchQuery(query),
+  onTour: () => advanceTour(),
+  onFavourite: () => toggleFavourite(),
+  onSort: (key) => { sortKey = key; onSearchQuery(document.getElementById('exhibit-search')?.value ?? ''); },
+  language: settings.language,
+});
 hud.showExhibit(null);
+hud.applyTextScale(settings.textScale);
 
 // --- Selection state machine -> visuals -----------------------------------
 const machine = createSelectionMachine(CATALOGUE.exhibits.map((e) => e.id));
@@ -94,6 +116,33 @@ function onSelectionState(state) {
   const focus = state.focusId ? exhibitById(state.focusId) : null;
   hud.showExhibit(focus);
   infoPanel.show(focus, focus ? exhibits.byId.get(focus.id).position : null);
+  hud.setFavourite(focus ? favourites.has(focus.id) : false);
+  hud.setRelated(focus ? relatedExhibits(CATALOGUE.exhibits, focus.id, 2).map((r) => r.exhibit.title) : []);
+  if (state.selectedId) {
+    visited.visit(state.selectedId);
+    stats.select(state.selectedId);
+    hud.setVisited(visited.size, exhibitIds.length);
+    history.replaceState?.(null, '', formatDeepLink({ exhibitId: state.selectedId, tour: tour.state.active }) || location.pathname);
+  }
+}
+
+function advanceTour() {
+  const state = tour.next();
+  hud.setTour(state);
+  onSelectionState(machine.dispatch({ type: 'select', id: state.currentId }));
+}
+
+function toggleFavourite() {
+  const id = machine.state.focusId;
+  if (!id) return;
+  hud.setFavourite(favourites.toggle(id));
+  localStorage.setItem('picospace-favourites', favourites.serialize());
+}
+
+function toggleReducedMotion() {
+  settings = validateSettings({ ...settings, reducedMotion: !settings.reducedMotion });
+  exhibits.setReducedMotion(settings.reducedMotion);
+  localStorage.setItem('picospace-settings', serializeSettings(settings));
 }
 exhibits.applyState(machine.state);
 
@@ -104,7 +153,7 @@ onSearchQuery = (query) => {
     hud.setSearchStatus('');
     return;
   }
-  const results = searchExhibits(CATALOGUE.exhibits, query);
+  const results = searchExhibits(sortExhibits(CATALOGUE.exhibits, sortKey), query);
   if (results.length === 0) {
     hud.setSearchStatus(`No exhibit matches “${query.trim()}”.`);
     return;
@@ -124,7 +173,22 @@ const interaction = createInteraction({
   machine,
   roomRadius: CATALOGUE.gallery.roomRadius,
   onState: onSelectionState,
+  snapTurnDeg: settings.snapTurnDeg,
+  onAction: (action) => {
+    if (action === 'tour-next') advanceTour();
+    else if (action === 'toggle-favourite') toggleFavourite();
+    else if (action === 'toggle-reduced-motion') toggleReducedMotion();
+  },
 });
+
+// Deep link: ?exhibit=<id> selects on load; &tour=1 starts the tour there.
+const deepLink = parseDeepLink(location.search, exhibitIds);
+if (deepLink.exhibitId) {
+  if (deepLink.tour) { tour.start(deepLink.exhibitId); hud.setTour(tour.state); }
+  onSelectionState(machine.dispatch({ type: 'select', id: deepLink.exhibitId }));
+} else if (deepLink.tour) {
+  advanceTour();
+}
 
 // --- Desktop post chain (XR renders directly; native compositor path) -----
 const composer = new EffectComposer(renderer);
