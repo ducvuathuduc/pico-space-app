@@ -20,3 +20,15 @@ hysteresis snap trigger, related-exhibit recommendations, and deep links
 Unity scaffold gained GalleryTour/FavouritesStore mirrors (still labelled
 uncompiled). Test suite: 75 passing; production build + verify gate green.
 Not verified: in-headset behaviour on a physical PICO device.
+
+## 2026-12-17 Visitor-experience core layer (evening)
+
+Added 21 unit-tested pure modules: easing/tween, proximity + nearest
+exhibit, HUD pagination, visit queue, ratings, annotations, session
+timer, compass wayfinding, pedestal collision push-out, ring waypoint
+routing, distance-aware text readability, haptic patterns, per-geometry
+audio cue pitches, day/evening/night lighting presets, exhibit grouping,
+achievements, seeded daily spotlight, throttle/debounce, undo stack,
+share-text formatting and a rolling FPS/jank monitor feeding the quality
+governor. Verify gate now checks every module. In-headset behaviour on a
+physical PICO device remains unverified.

@@ -206,6 +206,27 @@ src/core/recommend.js        related exhibits by material similarity (pure)
 src/core/i18n.js             en/vi HUD strings (pure)
 src/core/deepLink.js         ?exhibit=&q=&tour=1 deep links (pure)
 src/core/stats.js            session selections + dwell (pure)
+src/core/easing.js                       pure logic, unit-tested
+src/core/proximity.js                    pure logic, unit-tested
+src/core/pagination.js                   pure logic, unit-tested
+src/core/visitQueue.js                   pure logic, unit-tested
+src/core/ratings.js                      pure logic, unit-tested
+src/core/annotations.js                  pure logic, unit-tested
+src/core/sessionTimer.js                 pure logic, unit-tested
+src/core/compass.js                      pure logic, unit-tested
+src/core/collision.js                    pure logic, unit-tested
+src/core/waypoints.js                    pure logic, unit-tested
+src/core/readability.js                  pure logic, unit-tested
+src/core/haptics.js                      pure logic, unit-tested
+src/core/audioCues.js                    pure logic, unit-tested
+src/core/lightingPresets.js              pure logic, unit-tested
+src/core/grouping.js                     pure logic, unit-tested
+src/core/achievements.js                 pure logic, unit-tested
+src/core/seededRandom.js                 pure logic, unit-tested
+src/core/throttle.js                     pure logic, unit-tested
+src/core/undoStack.js                    pure logic, unit-tested
+src/core/shareText.js                    pure logic, unit-tested
+src/core/fpsMonitor.js                   pure logic, unit-tested
 src/scene/environment.js     room architecture, instancing, dust
 src/scene/exhibits.js        composite sculptures, damped selection visuals
 src/scene/lighting.js        PMREM IBL, three-point rig, shadow policy
