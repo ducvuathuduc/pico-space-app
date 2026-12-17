@@ -14,6 +14,10 @@
       #quality-status { color: #7dd3fc; font-size: 12px; }
       #exhibit-search { width: 100%; box-sizing: border-box; margin-top: 8px; padding: 7px 10px; border-radius: 8px; border: 1px solid rgba(125,211,252,0.35); background: rgba(15,23,42,0.85); color: #e2e8f0; font-size: 13px; }
       #search-status { color: #94a3b8; font-size: 12px; min-height: 14px; }
+      .hud-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+      .hud-actions button, #sort-select { padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(125,211,252,0.35); background: rgba(15,23,42,0.85); color: #e2e8f0; font-size: 12px; cursor: pointer; }
+      .hud-actions button[aria-pressed="true"] { background: rgba(56,189,248,0.35); }
+      #tour-status, #related-status, #visited-status { color: #94a3b8; font-size: 12px; }
       #app canvas { display: block; cursor: grab; }
     </style>
   </head>
@@ -27,6 +31,19 @@
     <p id="quality-status"></p>
       <input id="exhibit-search" type="search" placeholder="Search exhibits (e.g. torus, crystal)…" aria-label="Search exhibits" />
       <p id="search-status"></p>
+      <div class="hud-actions">
+        <button id="tour-button" type="button">Guided tour (T)</button>
+        <button id="favourite-button" type="button" aria-pressed="false">Favourite (F)</button>
+        <select id="sort-select" aria-label="Sort exhibits">
+          <option value="catalogue">Catalogue order</option>
+          <option value="title">Title A–Z</option>
+          <option value="spinSpeed">Spin speed</option>
+          <option value="metalness">Metalness</option>
+        </select>
+      </div>
+      <p id="tour-status"></p>
+      <p id="related-status"></p>
+      <p id="visited-status"></p>
     </div>
     <script type="module" src="/src/main.js"></script>
   </body>
