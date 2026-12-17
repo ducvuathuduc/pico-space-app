@@ -3,7 +3,7 @@
 import { helpLine } from '../core/keyboard.js';
 import { t } from '../core/i18n.js';
 
-export function createHud({ onSearch, onTour, onFavourite, onSort, language = 'en' } = {}) {
+export function createHud({ onSearch, onTour, onFavourite, onSort, onGeometry, language = 'en' } = {}) {
   const title = document.getElementById('info-title');
   const text = document.getElementById('info-text');
   const status = document.getElementById('xr-status');
@@ -13,6 +13,7 @@ export function createHud({ onSearch, onTour, onFavourite, onSort, language = 'e
   const tourButton = document.getElementById('tour-button');
   const favouriteButton = document.getElementById('favourite-button');
   const sortSelect = document.getElementById('sort-select');
+  const geometrySelect = document.getElementById('geometry-select');
   const tourStatus = document.getElementById('tour-status');
   const relatedStatus = document.getElementById('related-status');
   const visitedStatus = document.getElementById('visited-status');
@@ -20,6 +21,7 @@ export function createHud({ onSearch, onTour, onFavourite, onSort, language = 'e
   if (tourButton && onTour) tourButton.addEventListener('click', onTour);
   if (favouriteButton && onFavourite) favouriteButton.addEventListener('click', onFavourite);
   if (sortSelect && onSort) sortSelect.addEventListener('change', () => onSort(sortSelect.value));
+  if (geometrySelect && onGeometry) geometrySelect.addEventListener('change', () => onGeometry(geometrySelect.value));
   if (searchInput) searchInput.placeholder = t(language, 'searchPlaceholder');
 
   return {

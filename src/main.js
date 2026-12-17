@@ -32,6 +32,7 @@ import { relatedExhibits } from './core/recommend.js';
 import { parseDeepLink, formatDeepLink } from './core/deepLink.js';
 import { parseSettings, serializeSettings, validateSettings } from './core/settings.js';
 import { sortExhibits } from './core/sort.js';
+import { filterExhibits } from './core/filter.js';
 import { createLighting } from './scene/lighting.js';
 import { createEnvironment } from './scene/environment.js';
 import { createExhibits } from './scene/exhibits.js';
@@ -93,6 +94,7 @@ scene.add(infoPanel.group);
 
 let onSearchQuery = () => {};
 let sortKey = 'catalogue';
+let geometryFilter = '';
 const exhibitIds = CATALOGUE.exhibits.map((e) => e.id);
 const tour = createTour(exhibitIds);
 const favourites = parseFavourites(localStorage.getItem('picospace-favourites'), exhibitIds);
@@ -103,6 +105,7 @@ const hud = createHud({
   onTour: () => advanceTour(),
   onFavourite: () => toggleFavourite(),
   onSort: (key) => { sortKey = key; onSearchQuery(document.getElementById('exhibit-search')?.value ?? ''); },
+  onGeometry: (geometry) => { geometryFilter = geometry; onSearchQuery(document.getElementById('exhibit-search')?.value ?? ''); },
   language: settings.language,
 });
 hud.showExhibit(null);
@@ -149,11 +152,19 @@ exhibits.applyState(machine.state);
 // HUD search: typing selects the best-ranked match immediately (desktop
 // shortcut to the same selection machine the controller ray drives).
 onSearchQuery = (query) => {
+  const pool = sortExhibits(
+    filterExhibits(CATALOGUE.exhibits, geometryFilter ? { geometries: [geometryFilter] } : {}),
+    sortKey,
+  );
   if (!query.trim()) {
-    hud.setSearchStatus('');
+    hud.setSearchStatus(geometryFilter || sortKey !== 'catalogue'
+      ? `${pool.length} exhibit${pool.length === 1 ? '' : 's'} in view — showing ${pool[0]?.title ?? 'none'}.` : '');
+    if ((geometryFilter || sortKey !== 'catalogue') && pool[0]) {
+      onSelectionState(machine.dispatch({ type: 'select', id: pool[0].id }));
+    }
     return;
   }
-  const results = searchExhibits(sortExhibits(CATALOGUE.exhibits, sortKey), query);
+  const results = searchExhibits(pool, query);
   if (results.length === 0) {
     hud.setSearchStatus(`No exhibit matches “${query.trim()}”.`);
     return;
