@@ -5,7 +5,11 @@ a circular, colonnaded room — built for the **PICO Space Program (Build with
 AI)**. Point a controller ray (or the mouse) at a sculpture to hover it, pull
 the trigger (or click) to select it: it scales up with damped motion, its
 focus ring fades in, and a spatial info panel glides over to tell its story.
-Thumbstick / Q-E snap-turn (30°) provides comfort locomotion.
+Thumbstick / Q-E snap-turn (30°) provides comfort locomotion. A guided tour
+(T), favourites (F, persisted), geometry filter + sorting, related-exhibit
+suggestions, visited tracking, reduced-motion (R), en/vi HUD strings and
+shareable deep links (`?exhibit=torus&tour=1`) round out the gallery —
+all pure-core logic under `src/core/`, unit-tested in Node.
 
 ## PICO track status — read this first (no fake claims)
 

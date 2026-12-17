@@ -192,6 +192,20 @@ src/core/stateMachine.js     selection state machine (pure)
 src/core/layout.js           ring layout / snap turn / damping (pure)
 src/core/perfBudget.js       segment counts + draw/tri estimate (pure)
 src/core/interaction.js      XR controller rays, thumbstick, desktop input
+src/core/tour.js             guided tour state machine (pure)
+src/core/favourites.js       favourites set + serialisation (pure)
+src/core/history.js          visited history / unvisited check (pure)
+src/core/filter.js           geometry/material filtering (pure)
+src/core/sort.js             exhibit sorting (pure)
+src/core/color.js            WCAG contrast helpers (pure)
+src/core/settings.js         validated user settings (pure)
+src/core/keyboard.js         shortcut table for input + HUD help (pure)
+src/core/gesture.js          thumbstick hysteresis snap trigger (pure)
+src/core/animation.js        bob/spin/pulse + reduced-motion scale (pure)
+src/core/recommend.js        related exhibits by material similarity (pure)
+src/core/i18n.js             en/vi HUD strings (pure)
+src/core/deepLink.js         ?exhibit=&q=&tour=1 deep links (pure)
+src/core/stats.js            session selections + dwell (pure)
 src/scene/environment.js     room architecture, instancing, dust
 src/scene/exhibits.js        composite sculptures, damped selection visuals
 src/scene/lighting.js        PMREM IBL, three-point rig, shadow policy
@@ -200,7 +214,7 @@ src/ui/hud.js                DOM HUD
 src/ui/infoPanel.js          spatial 3D info panel (canvas texture)
 catalogue/exhibits.json      generated catalogue (do not hand-edit)
 unity/                       Unity port scaffold (uncompiled, labelled)
-tests/*.test.mjs             node:test — 41 tests over the pure core
+tests/*.test.mjs             node:test — 75 tests over the pure core
 scripts/verify.mjs           post-build static verification
 scripts/export-catalogue.mjs catalogue JSON generator
 ```
