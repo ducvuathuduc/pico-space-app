@@ -5,6 +5,8 @@
 // through the pure machine and identical in the Unity port.
 import * as THREE from 'three';
 import { clampToRoom, snapTurn } from './layout.js';
+import { actionForKey } from './keyboard.js';
+import { createSnapTrigger } from './gesture.js';
 
 const RAY_LENGTH = 7;
 
@@ -22,7 +24,7 @@ function makeRayVisual(color) {
   return line;
 }
 
-export function createInteraction({ renderer, camera, rig, scene, hitMeshes, machine, roomRadius, onState }) {
+export function createInteraction({ renderer, camera, rig, scene, hitMeshes, machine, roomRadius, onState, onAction = () => {}, snapTurnDeg = 30 }) {
   const raycaster = new THREE.Raycaster();
   raycaster.far = RAY_LENGTH;
   const tempMatrix = new THREE.Matrix4();
@@ -110,15 +112,18 @@ export function createInteraction({ renderer, camera, rig, scene, hitMeshes, mac
     // Typing in the HUD search box must not move the rig / cycle exhibits.
     if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
     const key = e.key.toLowerCase();
-    if (key === 'tab') {
+    const action = actionForKey(key, { shiftKey: e.shiftKey });
+    if (action === 'next' || action === 'prev') {
       e.preventDefault();
-      emit(machine.dispatch({ type: e.shiftKey ? 'prev' : 'next' }));
-    } else if (key === 'escape') {
+      emit(machine.dispatch({ type: action }));
+    } else if (action === 'clear') {
       emit(machine.dispatch({ type: 'clear' }));
-    } else if (key === 'q') {
-      rig.rotation.y = snapTurn(rig.rotation.y, +1);
-    } else if (key === 'e') {
-      rig.rotation.y = snapTurn(rig.rotation.y, -1);
+    } else if (action === 'snap-left') {
+      rig.rotation.y = snapTurn(rig.rotation.y, +1, snapTurnDeg);
+    } else if (action === 'snap-right') {
+      rig.rotation.y = snapTurn(rig.rotation.y, -1, snapTurnDeg);
+    } else if (action) {
+      onAction(action);
     } else {
       keys.add(key);
     }
@@ -129,20 +134,20 @@ export function createInteraction({ renderer, camera, rig, scene, hitMeshes, mac
   });
 
   // --- Snap turn from thumbstick (comfort locomotion) ---------------------
-  let snapCooldown = 0;
-  function pollThumbstick(dt) {
-    snapCooldown = Math.max(0, snapCooldown - dt);
+  // Hysteresis trigger (gesture.js): one flick = one snap, re-arms centred.
+  const snapTrigger = createSnapTrigger();
+  function pollThumbstick() {
     const session = renderer.xr.getSession?.();
-    if (!session || snapCooldown > 0) return;
+    if (!session) return;
     for (const source of session.inputSources) {
       const axes = source.gamepad?.axes;
       if (!axes || axes.length === 0) continue;
       // xr-standard mapping puts the thumbstick on axes[2]/[3]; some
       // runtimes expose only axes[0]/[1]. Prefer the standard pair.
       const x = axes.length >= 4 ? axes[2] : axes[0];
-      if (Math.abs(x) > 0.7) {
-        rig.rotation.y = snapTurn(rig.rotation.y, x > 0 ? -1 : +1);
-        snapCooldown = 0.35;
+      const dir = snapTrigger.feed(x);
+      if (dir !== 0) {
+        rig.rotation.y = snapTurn(rig.rotation.y, dir, snapTurnDeg);
         return;
       }
     }
@@ -168,7 +173,7 @@ export function createInteraction({ renderer, camera, rig, scene, hitMeshes, mac
     controllers,
     update(dt) {
       moveDesktop(dt);
-      pollThumbstick(dt);
+      pollThumbstick();
 
       if (renderer.xr.isPresenting) {
         // Hover = nearest controller hit; rays shorten to the hit point
