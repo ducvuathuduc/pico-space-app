@@ -10,6 +10,7 @@
 import * as THREE from 'three';
 import { GEOMETRY_SEGMENTS } from '../core/perfBudget.js';
 import { damp, ringLayout, seededRandom } from '../core/layout.js';
+import { bobOffset, motionScale, pulse, spinDelta } from '../core/animation.js';
 import { makeBrushedMetalTexture, makeGlowSprite } from './textures.js';
 
 function coreGeometry(name) {
@@ -39,7 +40,8 @@ const shared = {
   glowDisc: new THREE.CircleGeometry(1.05, GEOMETRY_SEGMENTS.glowDisc.radial),
 };
 
-export function createExhibits(catalogue, { maxAnisotropy = 4 } = {}) {
+export function createExhibits(catalogue, { maxAnisotropy = 4, reducedMotion = false } = {}) {
+  let motion = motionScale(reducedMotion);
   const group = new THREE.Group();
   group.name = 'exhibits';
   const glowSprite = makeGlowSprite();
@@ -221,6 +223,9 @@ export function createExhibits(catalogue, { maxAnisotropy = 4 } = {}) {
     group,
     exhibits,
     byId,
+    /** Reduced-motion toggle (settings.js): freezes bob/spin/pulse. */
+    setReducedMotion(value) { motion = motionScale(value); },
+
     /** Raycast targets (cores only — one hit proxy per exhibit). */
     hitMeshes: exhibits.map((e) => e.core),
 
@@ -254,13 +259,13 @@ export function createExhibits(catalogue, { maxAnisotropy = 4 } = {}) {
         e.focusRing.visible = v.ringOpacity > 0.01;
 
         const spin = e.data.composition.spinSpeed * v.spinBoost;
-        e.core.rotation.y += dt * spin;
-        e.core.rotation.x = Math.sin(t * 0.35 + e.phase) * 0.14;
-        e.orbit.rotation.y -= dt * spin * 0.65;
-        e.shards.rotation.y += dt * spin * 0.4;
+        e.core.rotation.y += spinDelta(dt, spin, 1, motion);
+        e.core.rotation.x = Math.sin(t * 0.35 + e.phase) * 0.14 * motion;
+        e.orbit.rotation.y -= spinDelta(dt, spin, 0.65, motion);
+        e.shards.rotation.y += spinDelta(dt, spin, 0.4, motion);
         e.sculpture.position.y =
-          e.data.layout.exhibitHeight + Math.sin(t * 1.15 + e.phase) * e.data.composition.bobAmplitude;
-        e.accentRing.material.emissiveIntensity = 1.6 + Math.sin(t * 2 + e.phase) * 0.25;
+          e.data.layout.exhibitHeight + bobOffset(t, e.phase, e.data.composition.bobAmplitude, motion);
+        e.accentRing.material.emissiveIntensity = pulse(t, e.phase, 1.6, 0.25, motion);
         e.glow.material.opacity = 0.26 + v.ringOpacity * 0.3;
       }
     },
