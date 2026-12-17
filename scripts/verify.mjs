@@ -28,6 +28,20 @@ const modules = [
   '../src/core/search.js',
   '../src/core/layout.js',
   '../src/core/perfBudget.js',
+  '../src/core/tour.js',
+  '../src/core/favourites.js',
+  '../src/core/history.js',
+  '../src/core/filter.js',
+  '../src/core/sort.js',
+  '../src/core/color.js',
+  '../src/core/settings.js',
+  '../src/core/keyboard.js',
+  '../src/core/gesture.js',
+  '../src/core/animation.js',
+  '../src/core/recommend.js',
+  '../src/core/i18n.js',
+  '../src/core/deepLink.js',
+  '../src/core/stats.js',
   '../src/core/interaction.js',
   '../src/scene/environment.js',
   '../src/scene/exhibits.js',
@@ -48,6 +62,7 @@ for (const s of [
   'VRButton', 'getController', 'selectstart', 'squeezestart',
   'setAnimationLoop', 'snapTurn', 'createQualityGovernor',
   'createSelectionMachine', 'createInfoPanel', 'searchExhibits',
+  'createTour', 'parseFavourites', 'parseDeepLink', 'createSnapTrigger', 'setReducedMotion',
 ]) {
   if (!allSrc.includes(s)) fail(`source is missing claimed feature: ${s}`);
 }
@@ -82,7 +97,7 @@ if (!est.withinBudget) {
 for (const cs of [
   'ExhibitCatalogue.cs', 'GalleryLayout.cs', 'GallerySelection.cs',
   'ExhibitInteractable.cs', 'ExhibitSpawner.cs', 'InfoPanel.cs',
-  'AdaptiveQualityGovernor.cs', 'PlayerRig.cs',
+  'AdaptiveQualityGovernor.cs', 'PlayerRig.cs', 'GalleryTour.cs', 'FavouritesStore.cs',
 ]) {
   const src = read(`../unity/Assets/PicoSpace/Scripts/${cs}`);
   if (!src.includes('NOT compiled')) fail(`unity script ${cs} lost its scaffold honesty label`);
