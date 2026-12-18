@@ -32,3 +32,12 @@ achievements, seeded daily spotlight, throttle/debounce, undo stack,
 share-text formatting and a rolling FPS/jank monitor feeding the quality
 governor. Verify gate now checks every module. In-headset behaviour on a
 physical PICO device remains unverified.
+
+## 2026-12-18 Gaze dwell, contrast, telemetry batching
+
+Added three unit-tested pure modules: gaze-dwell selection (fires once
+after continuous focus, for controller-free use), WCAG contrast helpers
+(AA checks + best text colour on a background) for info-panel legibility,
+and a bounded telemetry batcher (flush by size or age, drop-oldest past
+capacity). Verify gate now checks all three. In-headset behaviour on a
+physical PICO device remains unverified.
