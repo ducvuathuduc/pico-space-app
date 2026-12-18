@@ -41,3 +41,18 @@ after continuous focus, for controller-free use), WCAG contrast helpers
 and a bounded telemetry batcher (flush by size or age, drop-oldest past
 capacity). Verify gate now checks all three. In-headset behaviour on a
 physical PICO device remains unverified.
+
+## 2026-12-18 Comfort, picking, caching and export core layer
+
+Added 40 unit-tested pure modules: comfort vignette, teleport arc, LOD
+selection with hysteresis, minimap mapping, breadcrumb trail, visitor
+heatmap, bookmark slots, event countdown, progress-ring geometry, stepped
+font scale, guardian boundary, pinch detection, battery status, network
+grading, LRU cache, retry backoff, token bucket, event bus, CSV/Markdown
+export, slugify (Vietnamese diacritics), text wrap, relative time (en/vi),
+angle/vector math, spring damper, spatial hash, label fade/de-overlap,
+session summary, ambient playlist, deuteranopia simulation, comfort score,
+asset load priority, preload queue, versioned store, pluralisation, FOV
+math, particle budget and ray-sphere gaze picking. Verify gate now checks
+every module. In-headset behaviour on a physical PICO device remains
+unverified.
