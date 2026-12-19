@@ -56,3 +56,19 @@ asset load priority, preload queue, versioned store, pluralisation, FOV
 math, particle budget and ray-sphere gaze picking. Verify gate now checks
 every module. In-headset behaviour on a physical PICO device remains
 unverified.
+
+## 2026-12-19 Input, comfort, rendering and visitor-experience core layer
+
+Added 45 unit-tested pure modules: hand-pose confidence smoothing,
+controller drift calibration, frame/texture budgets, spatial audio,
+subtitle timing, voice commands, swipe classification, head-jitter and
+fixation detection, play-area fit, locomotion ramp, snap-turn planning,
+QR plaque payloads, sync conflict resolution, visitor profiles, age
+gate, locale fallback, TTS chunking, foveated tiers, passthrough blend,
+anchor fade, depth sorting, shadow/probe/light-probe/material quality
+tiers, blend weights, IK reach clamp, fixed-step physics, collision
+layers, spline camera paths, queue wait, ticket pricing, opening hours,
+occupancy status, audio-guide progress, accessibility audit scoring,
+crash safe-mode + PII redaction, feature-flag rollout, NPS, seated mode,
+haptic envelope and thermal throttling. Verify gate now checks every
+module. In-headset behaviour on a physical PICO device remains unverified.
