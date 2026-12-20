@@ -72,3 +72,15 @@ occupancy status, audio-guide progress, accessibility audit scoring,
 crash safe-mode + PII redaction, feature-flag rollout, NPS, seated mode,
 haptic envelope and thermal throttling. Verify gate now checks every
 module. In-headset behaviour on a physical PICO device remains unverified.
+
+## 2026-12-20 Interaction, comfort and visitor core layer
+
+Added 45 unit-tested pure modules: ray-sphere gaze picking, thumbstick
+deadzone, IPD clamp, turn-rate limiting, vignette curve, floor snap,
+grab eligibility, curved-panel math, text angular size, spatial-audio
+falloff, shadow cascades, mip bias, frame pacing/reprojection, eye-buffer
+scaling, anchor quality, mesh decimation, draw-call/instancing budgets,
+occlusion, portal fade, tour pacing, crowd density, ticketing/loyalty/
+quiz/badge helpers, captions, haptics, tracking-loss and boundary
+warnings, reach/menu/laser helpers. Verify gate now checks every module.
+In-headset behaviour on a physical PICO device remains unverified.
