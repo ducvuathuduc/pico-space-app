@@ -97,3 +97,19 @@ hotspot projection, cubemap face/UV lookup, a 20-20-20 eye-break
 reminder and scavenger-hunt progress tracking. Verify gate now checks
 every module; test suite 249 passing. In-headset behaviour on a
 physical PICO device remains unverified.
+
+## 2026-12-21 Geometry, comfort, social and shop core layer
+
+Added 29 unit-tested pure modules: ray-plane teleport targeting, AABB
+pedestal overlap, cubic Bezier tour camera paths, quaternion angle/slerp
+pose blending, finger-curl hand tracking, throw-velocity estimation,
+grid/angle snapping, wall placement, exhibit spacing validation,
+resumable tour checkpoints, narration audio ducking, fog visibility,
+skylight sun position, shadow bias, anisotropy selection, play-area
+point-in-polygon, blink teleport transition, acceleration-limited smooth
+turning, eye-movement classification, battery-drain session estimates,
+voice jitter-buffer sizing, avatar dead reckoning, voice-activity
+detection, annotation stroke simplification, fuzzy exhibit search,
+leaderboard ranks/percentiles, deterministic daily challenges, gift-shop
+cart totals and VND price formatting. Verify gate now checks every module.
+In-headset behaviour on a physical PICO device remains unverified.
