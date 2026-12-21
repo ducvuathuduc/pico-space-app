@@ -84,3 +84,16 @@ occlusion, portal fade, tour pacing, crowd density, ticketing/loyalty/
 quiz/badge helpers, captions, haptics, tracking-loss and boundary
 warnings, reach/menu/laser helpers. Verify gate now checks every module.
 In-headset behaviour on a physical PICO device remains unverified.
+
+## 2026-12-21 Visibility, input smoothing and visitor core layer
+
+Added 14 unit-tested pure modules: frustum sphere culling, billboard
+yaw/pitch for pedestal labels, radial-menu sector selection, two-hand
+scale/rotate panel manipulation, late-latch pose prediction, one-euro
+controller smoothing, A* floor-plan pathfinding around pedestals,
+line-of-sight past pedestals, aspect-preserving media fit,
+colour-temperature (kelvin) lighting conversion, equirect panorama
+hotspot projection, cubemap face/UV lookup, a 20-20-20 eye-break
+reminder and scavenger-hunt progress tracking. Verify gate now checks
+every module; test suite 249 passing. In-headset behaviour on a
+physical PICO device remains unverified.
