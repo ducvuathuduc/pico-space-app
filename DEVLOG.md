@@ -113,3 +113,21 @@ detection, annotation stroke simplification, fuzzy exhibit search,
 leaderboard ranks/percentiles, deterministic daily challenges, gift-shop
 cart totals and VND price formatting. Verify gate now checks every module.
 In-headset behaviour on a physical PICO device remains unverified.
+
+## 2026-12-22 Geometry, signal, search, analytics and ops core layer
+
+Added 45 unit-tested pure modules: ray-cylinder pedestal picking,
+point-segment and capsule distances, polygon centroid, barycentric
+weights, circle-overlap zones, shelf packing, Poisson-disk scatter,
+nearest-zone margins, stereo disparity/vergence, median and Kalman
+filters, PID panel following, ring buffer, hysteresis gates, step
+detection, trigger curves, 8-way thumbstick direction, priority queue,
+union-find, Dijkstra room routing, topological asset ordering, inverted
+index and trigram search, Bloom filter, shuffle bag, weighted pick,
+Wilson ranking, Elo face-offs, linear regression, histogram bins, MAD
+outliers, funnel conversion, half-life trending scores, 2-opt tour
+routes, Reinhard/ACES tone mapping, Fresnel/Blinn-Phong terms, gradient
+stops, constant-power panning, Sabine RT60, interval merging, expiring
+inventory holds, FIFO loyalty points, spatial focus order and CO2
+ventilation estimates. Verify gate now checks every module. In-headset
+behaviour on a physical PICO device remains unverified.
