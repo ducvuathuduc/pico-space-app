@@ -131,3 +131,21 @@ stops, constant-power panning, Sabine RT60, interval merging, expiring
 inventory holds, FIFO loyalty points, spatial focus order and CO2
 ventilation estimates. Verify gate now checks every module. In-headset
 behaviour on a physical PICO device remains unverified.
+
+## 2026-12-23 Splines, physics, audio, statistics and optics core layer
+
+Added 46 unit-tested pure modules: quadratic Bezier / Catmull-Rom /
+Hermite splines, triangle and tetrahedron geometry, plane distance,
+convex hull, line/segment intersection, axial hex grid, polar ring
+layout, Fibonacci sphere sampling, damped oscillation, Verlet
+integration, projectile arcs, pendulum sway, friction slide,
+restitution bounces, Doppler shift, decibel addition, MIDI pitch,
+oscillator waveforms, ADSR envelope, DFT magnitudes, 1D convolution,
+Pearson correlation, normal/binomial/Poisson distributions, confidence
+intervals, NPV/payback, break-even, EOQ/reorder point, elasticity
+dynamic pricing, egress capacity, lux lighting, HSL colour, sRGB
+gamma, alpha compositing, Snell refraction, Beer-Lambert absorption,
+lens distortion, value noise/FBM, SDF shapes, ray-AABB and
+Moller-Trumbore ray-triangle picking. Verify gate now checks every
+module. In-headset behaviour on a physical PICO device remains
+unverified.
