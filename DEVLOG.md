@@ -149,3 +149,21 @@ lens distortion, value noise/FBM, SDF shapes, ray-AABB and
 Moller-Trumbore ray-triangle picking. Verify gate now checks every
 module. In-headset behaviour on a physical PICO device remains
 unverified.
+
+## 2026-12-24 Integrity, search, geo, stats, DSP and ops core layer
+
+Added 48 unit-tested pure modules: CRC32/FNV-1a checksums, Levenshtein
+search suggestions, haversine/bearing venue distances, Roman numerals,
+ISBN/Luhn/IBAN validation, semver comparison, SMPTE timecode, byte and
+duration formatting, CMYK and CIELAB Delta E colour, 2D affine matrices,
+complex arithmetic, fractions, prime sieve, Fibonacci spacing, moving
+average and exponential smoothing, z-score outliers, skewness/kurtosis,
+quantiles/IQR, 1D k-means, bilinear heatmap sampling, sphere overlap
+volume, AABB union/intersection, quaternion slerp, perspective
+projection, audio resampling, RBJ biquad EQ, Goertzel tone detection,
+Erlang B/C queueing, Little's law capacity, ABC inventory, Pareto
+frontier, 0/1 knapsack tour budgeting, trie autocomplete, count-min
+sketch, reservoir sampling, consistent hashing, UTF-8 byte accounting,
+password entropy, moon phase, dew point, heat index/wind chill and
+Karvonen heart-rate zones. Verify gate now checks every module.
+In-headset behaviour on a physical PICO device remains unverified.
