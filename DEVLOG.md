@@ -167,3 +167,17 @@ sketch, reservoir sampling, consistent hashing, UTF-8 byte accounting,
 password entropy, moon phase, dew point, heat index/wind chill and
 Karvonen heart-rate zones. Verify gate now checks every module.
 In-headset behaviour on a physical PICO device remains unverified.
+
+## 2026-12-25 Health, finance, home, electronics and everyday core layer
+
+Added 47 unit-tested pure modules: BMI/BMR/TDEE, running pace,
+one-rep-max, sleep cycles, caffeine decay, tip splitting, loan payment,
+compound growth, progressive tax, VAT, margin/markup, ROI, churn, LTV,
+hotel RevPAR, fuel economy, EV range/charging, solar yield, travel CO2,
+paint/tile/aquarium home calculators, dog-age and zodiac, ISO week and
+business days, chord transposition, audio/video file sizing, screen PPI,
+projector throw, Ohm's law, voltage divider, LED resistor, torque/power,
+gear ratio, IPv4 subnets, Morse code, Caesar cipher, Adler-32, Beaufort
+wind scale, AQI categories, telescope and camera-exposure maths, ISO
+paper sizes and typing speed. Verify gate now checks every module.
+In-headset behaviour on a physical PICO device remains unverified.
