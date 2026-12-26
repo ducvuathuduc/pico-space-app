@@ -181,3 +181,19 @@ gear ratio, IPv4 subnets, Morse code, Caesar cipher, Adler-32, Beaufort
 wind scale, AQI categories, telescope and camera-exposure maths, ISO
 paper sizes and typing speed. Verify gate now checks every module.
 In-headset behaviour on a physical PICO device remains unverified.
+
+## 2026-12-26 Physics, chemistry, engineering and maths core layer
+
+Added 49 unit-tested pure modules: unit/circle/solid geometry,
+Pythagoras, slope-intercept and quadratic roots, pH, molarity and
+ideal-gas chemistry, density and pressure, kinetic energy, momentum,
+wave physics, capacitors, resistor networks, RC time constants and
+transformers, pulleys, levers, inclined planes and springs, gravitation,
+circular motion and moments of inertia, heat transfer, thermal
+expansion and calorimetry, wind and hydro power, battery capacity and
+energy cost, Reynolds number, Bernoulli, buoyancy and Stokes drag,
+lens power, thin-lens imaging, diffraction gratings, blackbody
+radiation, radioactive decay, photon energy and relativity, map
+scale, calendar maths, percentage change, ratio splitting, GCD/LCM
+and prime factorisation. Verify gate now checks every module.
+In-headset behaviour on a physical PICO device remains unverified.
