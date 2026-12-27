@@ -197,3 +197,20 @@ radiation, radioactive decay, photon energy and relativity, map
 scale, calendar maths, percentage change, ratio splitting, GCD/LCM
 and prime factorisation. Verify gate now checks every module.
 In-headset behaviour on a physical PICO device remains unverified.
+
+## 2026-12-27 Earth science, construction, engineering, computing and maths core layer
+
+Added 46 unit-tested pure modules: Kepler orbits, escape velocity,
+earthquake energy, Coriolis parameter, wind chill and humidex, river
+discharge and rational-method runoff, stair/ramp/roof geometry,
+concrete and brick quantities, insulation R/U-values, beam deflection,
+Euler column buckling, stress/strain, pump power, battery packs, wire
+resistance/AWG, motor slip, fan affinity laws, belt drives, flywheel
+energy, pipe head loss and open-channel flow, Amdahl's law, cache AMAT,
+RAID capacity, bandwidth timing, base conversion, two's complement,
+Hamming distance/parity, run-length encoding, disk latency, memory
+bandwidth, generalised means, combinatorics, series sums, matrix
+determinants, polynomials, numeric calculus, root finding, angle and
+polar conversions and Web Mercator projection. Verify gate now checks
+every module. In-headset behaviour on a physical PICO device remains
+unverified.
