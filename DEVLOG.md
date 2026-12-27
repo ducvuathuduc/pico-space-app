@@ -214,3 +214,24 @@ determinants, polynomials, numeric calculus, root finding, angle and
 polar conversions and Web Mercator projection. Verify gate now checks
 every module. In-headset behaviour on a physical PICO device remains
 unverified.
+
+## 2026-12-28 Aviation, space, audio/photo, finance and computing core layer
+
+Added 46 unit-tested pure modules: air density and pressure altitude,
+speed of sound and Mach regimes, aerodynamic drag and terminal
+velocity, runway crosswind/headwind components, density altitude,
+stall and approach speed, glide ratio and sink rate, the Tsiolkovsky
+rocket equation, Hohmann transfer delta-v, stellar magnitude and
+distance modulus, parallax distance, Schwarzschild radius, tempo and
+delay times, pitch cents deviation, room axial modes and Schroeder
+frequency, Sabine reverberation, hyperfocal depth of field, ND filter
+stops, timelapse timing, print DPI sizing, Kelly criterion, Sharpe
+ratio, maximum drawdown, bond yield, depreciation, inflation
+adjustment, A/B test sample size, survey margin of error, exact dice
+probabilities, expected value, HVAC load, breaker sizing, pool
+chlorine dosing, rainwater harvesting, baker percentages, homebrew
+ABV, coffee extraction yield, Cooper-test VO2 max, birthday collision
+probability, Base64 sizing, Big-O estimation, cosine and Jaccard
+similarity, Shannon entropy, Flesch-Kincaid readability and spherical
+destination/bearing maths. Verify gate now checks every module.
+In-headset behaviour on a physical PICO device remains unverified.
