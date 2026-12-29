@@ -235,3 +235,23 @@ probability, Base64 sizing, Big-O estimation, cosine and Jaccard
 similarity, Shannon entropy, Flesch-Kincaid readability and spherical
 destination/bearing maths. Verify gate now checks every module.
 In-headset behaviour on a physical PICO device remains unverified.
+
+## 2026-12-29 Statistics, ML metrics, algorithms, geodesy and RF core layer
+
+Added 44 unit-tested pure modules: Bayes rule and odds, Benford first-digit
+frequencies, chi-square statistic, Cohen's d, Gini coefficient and Lorenz
+points, Herfindahl concentration, KL and Jensen-Shannon divergence, logistic
+sigmoid/logit/softplus, log-sum-exp, temperature softmax, cross-entropy loss,
+regression metrics (MAE/MSE/RMSE/R^2), confusion-matrix metrics, ROC AUC via
+Mann-Whitney ranks, bounding-box IoU, TF-IDF and BM25 ranking scores,
+PageRank iteration, Kruskal MST, Bellman-Ford and Floyd-Warshall shortest
+paths, binary-search bounds, quickselect, merge-sort inversion counting,
+longest increasing subsequence, coin-change DP, longest common subsequence,
+activity selection and minimum rooms, Fenwick and segment trees,
+Fletcher-16 checksum with check bytes, LEB128 varint and zigzag codec,
+Gray code, geohash and Maidenhead locators, rhumb-line bearing/distance,
+solar declination, equation of time and day length, lifted condensation
+level cloud base, potential and virtual temperature, free-space path loss
+and link budget, Fresnel zone radius, radar range equation, ISO 281
+bearing L10 life and heat-exchanger LMTD. Verify gate now checks every
+module. In-headset behaviour on a physical PICO device remains unverified.
