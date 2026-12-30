@@ -255,3 +255,27 @@ level cloud base, potential and virtual temperature, free-space path loss
 and link budget, Fresnel zone radius, radar range equation, ISO 281
 bearing L10 life and heat-exchanger LMTD. Verify gate now checks every
 module. In-headset behaviour on a physical PICO device remains unverified.
+
+## 2026-12-30 Calendar/astronomy, heat, mechanical, fluids, RF/power, algorithms, geodesy and finance core layer
+
+Added 45 unit-tested pure modules: Gregorian Easter computus, Julian and
+modified Julian dates, GMST/local sidereal time, harmonic tide height and
+range, Stull wet-bulb temperature, WBGT heat stress bands, US PM2.5 AQI
+breakpoints, UV erythemal exposure, Mohr-circle principal stresses and von
+Mises, shaft torsion, thin-wall pressure vessels, helical spring rate, gear
+module/pitch/centre distance, screw-thread lead angle and efficiency,
+Hazen-Williams head loss, orifice and Torricelli flow, rectangular weir
+flow, humidity ratio and moist-air enthalpy, cooling-tower range/approach/
+effectiveness, refrigeration and heat-pump Carnot COP, parabolic dish gain
+and beamwidth, Friis noise-figure cascade, LC resonance and Q, three-phase
+power, power-factor correction capacitance, Peukert battery discharge, KMP
+search, Rabin-Karp rolling hash, octile grid distance, HyperLogLog
+cardinality estimation, Base58 codec, EAN-13 and VIN check digits,
+decimal-degree/DMS conversion, UTM zone and latitude band, great-circle
+midpoint, meteorological wind components, cross-track distance,
+Black-Scholes option pricing with put-call parity, bond Macaulay/modified
+duration, internal rate of return by bisection, two-asset portfolio
+variance and minimum-variance weight, CAPM beta, economic order quantity
+and newsvendor critical fractile with optimal normal-demand stock. Verify
+gate now checks every module. In-headset behaviour on a physical PICO
+device remains unverified.
