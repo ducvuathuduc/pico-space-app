@@ -279,3 +279,27 @@ variance and minimum-variance weight, CAPM beta, economic order quantity
 and newsvendor critical fractile with optimal normal-demand stock. Verify
 gate now checks every module. In-headset behaviour on a physical PICO
 device remains unverified.
+
+## 2026-12-31 Optics/quantum, chemistry, biology/medicine, earth and fluids core layer
+
+Added 45 unit-tested pure modules: Snell refraction with critical angle
+and total internal reflection, spherical mirror equation, Bragg
+diffraction, de Broglie wavelength, particle-in-a-box energy levels,
+Rydberg hydrogen spectral lines, photoelectric effect, Compton shift,
+Wien displacement, radiocarbon dating age, Roche limit, banked-curve
+design speed, angular momentum and rotational energy, acoustic beats,
+stretched-string harmonics, organ-pipe resonance, point-charge field
+and potential, Gauss-law flux, Henderson-Hasselbalch buffers, Arrhenius
+rate and temperature ratio, Gibbs free energy and equilibrium constant,
+van 't Hoff osmotic pressure, freezing-point depression, Raoult vapour
+pressure, Faraday electrolysis, Nernst cell potential, Ksp molar
+solubility, Hardy-Weinberg genotype frequencies, logistic population
+growth, Simpson diversity, cardiac output and ejection fraction, mean
+arterial pressure, Mosteller and Du Bois body surface area,
+Cockcroft-Gault creatinine clearance, anion gap with albumin correction,
+Darcy groundwater flow, geothermal gradient, dry and saturated
+adiabatic lapse rates, deep-water ocean-wave dispersion, shallow-water
+tsunami speed, Bernoulli pressure, venturi-meter flow, pitot-tube
+velocity, ship metacentric height and righting arm, and Froude number
+with displacement hull speed. Verify gate now checks every module.
+In-headset behaviour on a physical PICO device remains unverified.
