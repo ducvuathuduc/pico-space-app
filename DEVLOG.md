@@ -303,3 +303,30 @@ tsunami speed, Bernoulli pressure, venturi-meter flow, pitot-tube
 velocity, ship metacentric height and righting arm, and Froude number
 with displacement hull speed. Verify gate now checks every module.
 In-headset behaviour on a physical PICO device remains unverified.
+
+## 2027-01-01 Radiation/astro, fluids/thermo/mechanics, electronics/signal, bio/medicine and ML core layer
+
+Added 44 unit-tested pure modules: Stefan-Boltzmann radiation with
+equilibrium temperature, Hubble-law distance and Hubble time, stellar
+parallax distance with distance modulus, Coulomb force and potential
+energy, Lorentz force with cyclotron radius/frequency, solenoid
+inductance and field, conductor skin depth, rectangular-waveguide TE10
+cutoff and guide wavelength, half-wave dipole/monopole lengths, Malus
+law, Brewster angle, Colebrook/Haaland pipe friction factor, hydraulic
+jump sequent depth and energy loss, rectangular-channel critical depth
+and specific energy, Otto, Diesel and Brayton air-standard cycle
+efficiencies, van der Waals gas pressure with compressibility factor,
+Newton cooling, capstan belt friction, von Mises equivalent stress,
+Goodman fatigue diagram, Hall effect voltage, Shockley diode equation,
+op-amp gain configurations, ADC quantization noise and ENOB, Nyquist
+alias frequency, PWM average/RMS voltage, buck and boost converter
+design equations, thermistor beta and Steinhart-Hart models, Wheatstone
+bridge strain ratios, first-order Bode low-pass magnitude/phase,
+Michaelis-Menten kinetics with Lineweaver-Burk form, Hill cooperative
+binding, DNA primer melting temperature, PCR amplification yield, QTc
+Bazett/Fridericia correction, diagnostic predictive values and
+likelihood ratios, Lincoln-Petersen/Chapman mark-recapture estimate,
+herd-immunity threshold, scaled dot-product attention, sinusoidal
+positional encoding, and word/character error rate. Verify gate now
+checks every module. In-headset behaviour on a physical PICO device
+remains unverified.
