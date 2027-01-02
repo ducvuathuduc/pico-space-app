@@ -330,3 +330,22 @@ herd-immunity threshold, scaled dot-product attention, sinusoidal
 positional encoding, and word/character error rate. Verify gate now
 checks every module. In-headset behaviour on a physical PICO device
 remains unverified.
+
+## 2027-01-02 Orbital/relativity, thermo/chemistry, bio/medicine, fluids/geotech, electronics and ML/CS core layer
+
+Added 44 unit-tested pure modules: vis-viva orbital speed, synodic period,
+relativistic Doppler, thin-film interference, Heisenberg uncertainty, Bohr
+hydrogen atom, Fermi energy, Seebeck/Peltier thermoelectrics with ZT,
+Clausius-Clapeyron vapor pressure, Antoine equation, Henry-law solubility,
+Eyring rate equation, Stokes-Einstein diffusivity, Goldman-Hodgkin-Katz
+membrane voltage, enzyme turnover kcat, Kleiber metabolic law, von
+Bertalanffy growth, species-area relationship, Lotka-Volterra equilibrium,
+Daugirdas dialysis Kt/V, Friedewald LDL, serum osmolality, alveolar gas
+equation, Prandtl/Dittus-Boelter Nusselt, Biot/Fourier numbers, pump
+affinity laws, Joukowsky water hammer, Rankine earth pressure, fracture
+stress intensity, RL time constant, induction-motor slip, delta-wye
+transform, Johnson thermal noise, DAC LSB resolution, KV-cache memory
+sizing, BLEU score, Matthews correlation, Brier score, Dice loss, gradient
+clipping by norm, mutual information, erasure-coding overhead, cuckoo
+filter load, and M/M/1 queue metrics. Verify gate now checks every module.
+In-headset behaviour on a physical PICO device remains unverified.
